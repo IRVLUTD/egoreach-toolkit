@@ -1,0 +1,5 @@
+# PyTorch for the Fast-FoundationStereo environment (Python 3.12): torch 2.11, CUDA 12.8.
+# Install this file first, on its own, so that torch comes from the PyTorch index and nothing else does.
+--index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+torchvision==0.26.0

@@ -1,0 +1,16 @@
+# Fast-FoundationStereo (modules/Fast-FoundationStereo), inference only. Install torch.txt (this folder) first.
+#
+# Only what loading and running the released checkpoint needs: the modules core.foundation_stereo and
+# core.utils.utils import (including the repo-root Utils.py), plus what the pickled model refers to.
+# Left out of upstream's requirements.txt: einops, scipy, scikit-image (not imported on this path),
+# xformers (installed by the README, never imported here), TensorRT (optional fast path).
+numpy==2.5.1
+timm==0.9.10                       # the pickle refers to timm.models.edgenext and timm.layers
+huggingface_hub==1.24.0            # timm 0.9.10 cannot use 2.x (it then reports the package as missing)
+omegaconf==2.3.1                   # the pickle stores the model's args as an OmegaConf DictConfig
+opencv-python-headless==4.11.0.86  # Utils.py; upstream lists opencv-contrib-python, but no contrib API is used
+imageio==2.37.4                    # Utils.py
+pyyaml==6.0.3                      # Utils.py
+open3d==0.19.0                     # Utils.py imports it at module load
+# Used by EgoREACH's own step (pose_annotation/01_ffs_stereo_depth.py), not by the model code:
+av==18.0.0                         # decodes the episode videos, writes the FFV1 disparity video

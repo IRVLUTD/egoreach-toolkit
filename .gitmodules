@@ -1,0 +1,16 @@
+[submodule "modules/Fast-FoundationStereo"]
+	path = modules/Fast-FoundationStereo
+	url = https://github.com/NVlabs/Fast-FoundationStereo.git
+	ignore = untracked
+[submodule "modules/WiLoR"]
+	path = modules/WiLoR
+	url = https://github.com/rolpotamias/WiLoR.git
+	ignore = untracked
+[submodule "modules/DROID-W"]
+	path = modules/DROID-W
+	url = https://github.com/MoyangLi00/DROID-W.git
+	ignore = untracked
+[submodule "modules/manotorch"]
+	path = modules/manotorch
+	url = https://github.com/lixiny/manotorch.git
+	ignore = untracked

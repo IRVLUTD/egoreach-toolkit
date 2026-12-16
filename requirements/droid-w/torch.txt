@@ -1,0 +1,10 @@
+# PyTorch for the DROID-W environment (Python 3.12): torch 2.5.1, CUDA 12.4.
+# Install this file first, on its own, so that torch comes from the PyTorch index and nothing else does.
+#
+# Older than the other module environments on purpose. DROID-W's CUDA sources (src/lib/altcorr_kernel.cu,
+# src/lib/correlation_kernels.cu) and the lietorch commit it pins pass tensor.type() to PyTorch's
+# AT_DISPATCH macros. PyTorch 2.6 removed that form, so 2.5.1 is the newest release that builds them
+# unmodified. Build them with a CUDA 12.x toolkit (12.4 or newer; tested with 12.6).
+--index-url https://download.pytorch.org/whl/cu124
+torch==2.5.1
+torchvision==0.20.1

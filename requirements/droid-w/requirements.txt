@@ -1,0 +1,29 @@
+# DROID-W (modules/DROID-W), pose tracking with EgoREACH's stereo depth. Install torch.txt (this folder) first.
+#
+# Only what the tracking modules import (frontend, backend, depth_video, motion_filter, factor_graph,
+# droid_net, trajectory_filler, utils.datasets). After this file, INSTALL.md builds the two CUDA
+# extensions from source without build isolation: thirdparty/lietorch and DROID-W's droid_backends.
+# Left out of upstream's requirements and README: mmcv-full and mmengine (only the Metric3D depth model
+# needs them, and EgoREACH supplies stereo depth instead), xformers (optional, imported in try/except),
+# diff-gaussian-rasterization and simple-knn (Gaussian-splatting mapping), evo and OpenEXR (evaluation
+# and EXR input only), and the GUI / rendering packages.
+--find-links https://data.pyg.org/whl/torch-2.5.0+cu124.html
+torch-scatter==2.1.2+pt25cu124     # bundle adjustment and droid_net
+numpy==2.5.1
+opencv-python-headless==4.11.0.86
+pillow==12.3.0
+matplotlib==3.11.1                 # depth_video imports it at load
+scikit-learn==1.9.0                # depth_video: PCA over DINO features
+scipy==1.18.0
+tqdm==4.69.0
+pyyaml==6.0.3
+colorama==0.4.6                    # utils/Printer.py
+tensorboard==2.21.0                # frontend.py imports torch.utils.tensorboard at load
+timm==0.9.10                       # the FiT3D feature extractor, which DROID-W loads through torch.hub
+huggingface_hub==1.24.0            # FiT3D builds its timm model with pretrained=True (Hugging Face); timm 0.9.10 cannot use 2.x
+# Used by EgoREACH's own step (pose_annotation/02_droidw_camera_pose.py), not by the model code:
+av==18.0.0                         # decodes the left video and the step-01 disparity video
+# Build requirements for the CUDA extensions (built without isolation):
+setuptools
+wheel
+ninja

@@ -1,0 +1,4 @@
+# Never installed in the WiLoR environment, whichever package asks for it (uv pip install --excludes).
+# Ultralytics requires opencv-python; requirements.txt installs opencv-python-headless instead, the same cv2 module
+# without the GUI and its libGL dependency. Two OpenCV packages in one environment overwrite each other's files.
+opencv-python

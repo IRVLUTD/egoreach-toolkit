@@ -1,0 +1,34 @@
+# WiLoR (modules/WiLoR): its hand detector and its hand-pose network. Install torch.txt (this folder) first,
+# and this file with --excludes excludes.txt (this folder).
+#
+# Importing anything under wilor.models runs wilor/models/__init__.py, which imports the full WiLoR
+# LightningModule and the mesh renderers, so Lightning, pyrender and trimesh are needed even though
+# nothing is trained or rendered.
+# Left out of upstream's requirements.txt: hydra-*, pyrootutils, rich, webdataset, gradio, xtcocotools,
+# pandas, einops (training, datasets and demos only).
+#
+# chumpy is needed to unpickle MANO_RIGHT.pkl, but is NOT in this file: its setup.py imports pip and
+# distutils, so uv cannot build it in an isolated environment. INSTALL.md installs it in a separate step
+# without build isolation.
+numpy==2.5.1
+opencv-python-headless==4.11.0.86
+pytorch-lightning==2.6.6           # wilor/models/wilor.py: WiLoR is a LightningModule
+smplx==0.1.28                      # upstream's pin; the MANO layer
+timm==0.9.10                       # ViT backbone
+huggingface_hub==1.24.0            # timm 0.9.10 cannot use 2.x (it then reports the package as missing)
+yacs==0.1.8                        # model config
+trimesh==4.12.2                    # wilor/utils/renderer.py, imported at load
+pyrender==0.1.45                   # wilor/utils/renderer.py, imported at load
+# The hand detector, pretrained_models/detector.pt, an Ultralytics YOLOv8m-pose model. WiLoR pins ultralytics 8.1.34,
+# which predates torch 2.6's checkpoint-loading defaults; 8.4.104 loads it under torch 2.11. Ultralytics asks for
+# opencv-python, which excludes.txt keeps out: opencv-python-headless above provides the same cv2.
+ultralytics==8.4.104
+dill==0.4.1                        # detector.pt's pickle refers to dill
+scikit-image==0.26.0               # the anti-alias blur of WiLoR's hand crop (wilor/datasets/vitdet_dataset.py)
+# manotorch (modules/manotorch): the left and right MANO layers of the MANO fitting steps. Its MANO loader also
+# needs chumpy (see above), scipy and cv2.
+deprecation==2.1.0
+# Used by EgoREACH's own steps (pose_annotation/03-07), not by the model code:
+av==18.0.0                         # decodes the episode videos
+scipy==1.18.1                      # sparse solves, rotations, assignment
+threadpoolctl==3.6.0               # caps BLAS threads in the MANO fitting (pose_annotation/06)
